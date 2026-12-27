@@ -28,7 +28,16 @@ export default function CharacterEdit() {
                     description: data.description || "",
                     icon: data.icon || "",
                     image: data.image || "",
-                    stats: data.stats || [],
+                    stats: (data.stats || []).map((s: any) => ({
+                        level: s.level,
+                        hp: s.hp,
+                        atk: s.atk,
+                        def: s.def,
+                        ascensionStat: {
+                            name: s.ascension_stat ?? "",
+                            value: s.ascension_value ?? 0,
+                        },
+                    })),
                     talents: data.talents?.length
                         ? data.talents
                         : Array.from({ length: 5 }, () => ({ name: "", description: "" })),
@@ -43,7 +52,7 @@ export default function CharacterEdit() {
                     })) || [{ item: "", quantity: "" }],
                 });
             })
-            .catch(() => setMessage("❌ Impossible de charger le personnage"));
+            .catch(() => setMessage("Impossible de charger le personnage"));
     }, [slug]);
 
     const handleChange = (e: any) => {
@@ -66,6 +75,14 @@ export default function CharacterEdit() {
                 },
                 body: JSON.stringify({
                     ...form,
+                    stats: form.stats.map((s: any) => ({
+                        level: s.level,
+                        hp: s.hp,
+                        atk: s.atk,
+                        def: s.def,
+                        ascension_stat: s.ascensionStat.name,
+                        ascension_value: s.ascensionStat.value,
+                    })),
                     ascensionMaterials: form.ascensionMaterials
                         .filter((m: any) => m.item && m.quantity)
                         .map((m: any) => ({ ...m, quantity: Number(m.quantity) })),
@@ -76,9 +93,9 @@ export default function CharacterEdit() {
             });
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || "Erreur lors de la mise à jour");
-            setMessage("✅ Personnage mis à jour avec succès");
+            setMessage(" Personnage mis à jour avec succès");
         } catch (err: any) {
-            setMessage(`❌ ${err.message}`);
+            setMessage(` ${err.message}`);
         } finally {
             setLoading(false);
         }
@@ -110,7 +127,6 @@ export default function CharacterEdit() {
                 background: "#111827", padding: "25px", borderRadius: "16px",
                 border: "1px solid rgba(255,255,255,0.08)",
             }}>
-                {/* INFOS */}
                 <section>
                     <h2 style={sectionTitle}>Informations générales</h2>
                     <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -153,7 +169,6 @@ export default function CharacterEdit() {
                     </div>
                 </section>
 
-                {/* IMAGES */}
                 <section>
                     <h2 style={sectionTitle}>Images</h2>
                     <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
@@ -172,13 +187,11 @@ export default function CharacterEdit() {
                     </div>
                 </section>
 
-                {/* STATS */}
                 <section>
                     <h2 style={sectionTitle}>Statistiques</h2>
                     <StatsEditor value={form.stats} onChange={(stats: any) => setForm((prev: any) => ({ ...prev, stats }))} />
                 </section>
 
-                {/* TALENTS */}
                 <section>
                     <h2 style={sectionTitle}>Compétences</h2>
                     {form.talents.map((talent: any, index: number) => (
@@ -201,7 +214,6 @@ export default function CharacterEdit() {
                     ))}
                 </section>
 
-                {/* CONSTELLATIONS */}
                 <section>
                     <h2 style={sectionTitle}>Constellations</h2>
                     {form.constellations.map((c: any, index: number) => (
@@ -225,7 +237,6 @@ export default function CharacterEdit() {
                     ))}
                 </section>
 
-                {/* MATÉRIAUX ASCENSION */}
                 <section>
                     <h2 style={sectionTitle}>Matériaux d'ascension</h2>
                     {form.ascensionMaterials.map((mat: any, index: number) => (
@@ -254,7 +265,6 @@ export default function CharacterEdit() {
                     </button>
                 </section>
 
-                {/* MATÉRIAUX TALENTS */}
                 <section>
                     <h2 style={sectionTitle}>Matériaux de talents</h2>
                     {form.talentMaterials.map((mat: any, index: number) => (
