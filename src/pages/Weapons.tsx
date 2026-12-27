@@ -286,7 +286,6 @@ export default function Weapons() {
                                     </span>
                                 </p>
 
-                                {/* RARITY */}
 
                                 <p style={{
                                     margin: "4px 0",

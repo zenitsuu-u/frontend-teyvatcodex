@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { ChangeEvent } from "react";
 
 type ImageUploadProps = {
@@ -13,12 +13,20 @@ export default function ImageUpload({
                                         onUpload,
                                     }: ImageUploadProps) {
     const [preview, setPreview] = useState<string>("");
+    const [error, setError] = useState("");
+    const inputId = useId();
 
     const handleFile = async (
         e: ChangeEvent<HTMLInputElement>
     ) => {
         const file = e.target.files?.[0];
         if (!file) return;
+
+        setError("");
+        if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+            setError("Format non supporté : utilise une image PNG, JPG ou WebP.");
+            return;
+        }
 
         const formData = new FormData();
         formData.append("file", file);
@@ -36,24 +44,32 @@ export default function ImageUpload({
             }
         );
 
+        if (!res.ok) {
+            setError(`Échec de l'upload (erreur ${res.status}).`);
+            return;
+        }
+
         const data = await res.json();
 
         const relativeUrl = data.url;
 
-        setPreview(`${API_URL}${relativeUrl}`);
+        setPreview(relativeUrl.startsWith("http") ? relativeUrl : `${API_URL}${relativeUrl}`);
 
         onUpload(relativeUrl);
     };
 
     return (
         <div style={{ marginBottom: "15px" }}>
-            <label htmlFor="image-upload">{label}</label>
+            <label htmlFor={inputId}>{label}</label>
 
             <input
-                id="image-upload"
+                id={inputId}
                 type="file"
+                accept="image/png,image/jpeg,image/webp"
                 onChange={handleFile}
             />
+
+            {error && <p style={{ color: "#ff6b6b" }}>{error}</p>}
 
             {preview && (
                 <img

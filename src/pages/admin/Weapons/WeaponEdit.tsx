@@ -172,7 +172,6 @@ export default function WeaponEdit() {
                     />
                 )}
 
-                {/* Matériaux d'ascension */}
                 <div>
                     <h3 style={{ fontFamily: "Cinzel, serif", color: "#d4af37", marginBottom: "10px" }}>
                         Matériaux d'ascension

@@ -321,7 +321,6 @@
   margin-top: 40px;
 }
 
-/* ── HEADER ── */
 .account-header {
   text-align: center;
   margin-bottom: 56px;
@@ -379,7 +378,6 @@
   box-shadow: 0 0 8px rgba(212,175,55,0.6);
 }
 
-/* ── CARDS ── */
 .account-card {
   background: linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
   border: 1px solid rgba(212,175,55,0.18);
@@ -404,7 +402,6 @@
   animation: borderFlow 3s ease infinite;
 }
 
-/* corner ornaments */
 .account-card::after {
   content: '';
   position: absolute;
@@ -452,7 +449,6 @@
   font-style: italic;
 }
 
-/* ── STATUS BADGE ── */
 .status-badge {
   display: inline-flex;
   align-items: center;
@@ -476,7 +472,6 @@
   animation: glowPulse 2s ease infinite;
 }
 
-/* ── GUEST SECTION ── */
 .guest-section {
   text-align: center;
   padding: 20px 0 10px;
@@ -497,7 +492,6 @@
   flex-wrap: wrap;
 }
 
-/* ── BUTTONS ── */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -560,13 +554,11 @@
 
 .btn-secondary:active { transform: translateY(0); }
 
-/* ── LOGOUT ── */
 .logout-row {
   margin-top: 12px;
   animation: fadeInUp 0.7s 0.3s ease both;
 }
 
-/* ── GUEST ORNAMENT ── */
 .guest-ornament {
   margin: 0 auto 32px;
   width: 120px;
@@ -604,7 +596,7 @@
 .fav-star {
   position: absolute;
   top: 8px;
-  right: 8px; /* ou left: 8px si tu veux à gauche */
+  right: 8px;
   font-size: 26px;
   background: none;
   border: none;

@@ -35,7 +35,6 @@ export default function Register() {
                 return;
             }
 
-            // Auto-login après inscription
             login(data.token);
             navigate("/account");
 

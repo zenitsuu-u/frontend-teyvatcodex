@@ -199,18 +199,20 @@ export default function CharacterDetails() {
                     marginBottom: "30px"
                 }}
             >
-                <img
-                    src={data.icon?.startsWith("http")
-                        ? data.icon
-                        : `${import.meta.env.VITE_API_URL}${data.icon}`}
-                    alt={data.name}
-                    style={{
-                        width: "160px",
-                        borderRadius: "16px",
-                        marginBottom: "14px",
-                        boxShadow: "0 0 20px rgba(0,0,0,0.5)"
-                    }}
-                />
+                {data.icon && (
+                    <img
+                        src={data.icon?.startsWith("http")
+                            ? data.icon
+                            : `${import.meta.env.VITE_API_URL}${data.icon}`}
+                        alt={data.name}
+                        style={{
+                            width: "160px",
+                            borderRadius: "16px",
+                            marginBottom: "14px",
+                            boxShadow: "0 0 20px rgba(0,0,0,0.5)"
+                        }}
+                    />
+                )}
 
                 <h1
                     style={{

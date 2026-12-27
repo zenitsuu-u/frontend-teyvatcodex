@@ -223,7 +223,6 @@ export default function Characters() {
         >
             <h1>Catalogue</h1>
 
-            {/* ELEMENT FILTERS */}
             <div
                 style={{
                     display: "flex",
@@ -256,7 +255,6 @@ export default function Characters() {
                 ))}
             </div>
 
-            {/* RARITY FILTERS */}
             <div
                 style={{
                     display: "flex",
@@ -288,7 +286,6 @@ export default function Characters() {
                 ))}
             </div>
 
-            {/* GRID */}
             <div
                 style={{
                     display: "grid",
@@ -324,7 +321,6 @@ export default function Characters() {
                                 background: "#0f172a",
                             }}
                         >
-                            {/* FAVORITE */}
                             <button
                                 onClick={(e) => {
                                     e.stopPropagation();
@@ -356,7 +352,6 @@ export default function Characters() {
                                     : "☆"}
                             </button>
 
-                            {/* IMAGE */}
                             {c.icon ? (
                                 <img
                                     src={getImageUrl(
@@ -392,7 +387,6 @@ export default function Characters() {
                                 </div>
                             )}
 
-                            {/* OVERLAY */}
                             <div
                                 style={{
                                     position:

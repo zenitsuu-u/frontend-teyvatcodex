@@ -17,14 +17,16 @@ export default function TalentSelector({ talents }: Props) {
         normal: "Attaque normale",
         skill: "Compétence élémentaire",
         burst: "Déchaînement élémentaire",
-        passive: "Aptitude passive"
+        passive1: "Aptitude passive 1",
+        passive2: "Aptitude passive 2"
     };
 
-    const icons: Record<string, string> = {
-        normal: "/src/assets/talents/normal.png",
-        skill: "/src/assets/talents/skill.png",
-        burst: "/src/assets/talents/burst.png",
-        passive: "/src/assets/talents/passive.png"
+    const shortLabels: Record<string, string> = {
+        normal: "AA",
+        skill: "E",
+        burst: "A",
+        passive1: "P1",
+        passive2: "P2"
     };
 
     const t = talents[selected];
@@ -57,11 +59,7 @@ export default function TalentSelector({ talents }: Props) {
                             justifyContent: "center"
                         }}
                     >
-                        <img
-                            src={icons[talent.type]}
-                            alt={talent.type}
-                            style={{ width: "70%", height: "70%", objectFit: "contain" }}
-                        />
+                        <span style={{ fontWeight: 700 }}>{shortLabels[talent.type] ?? i + 1}</span>
                     </div>
                 ))}
             </div>
