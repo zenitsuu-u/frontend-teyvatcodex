@@ -177,7 +177,6 @@ export default function CharacterCreate() {
                     border: "1px solid rgba(255,255,255,0.08)",
                 }}
             >
-                {/* INFORMATIONS */}
                 <section>
                     <h2 style={sectionTitle}>Informations générales</h2>
                     <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -240,7 +239,6 @@ export default function CharacterCreate() {
                     </div>
                 </section>
 
-                {/* IMAGES */}
                 <section>
                     <h2 style={sectionTitle}>Images</h2>
                     <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
@@ -279,7 +277,6 @@ export default function CharacterCreate() {
                     </div>
                 </section>
 
-                {/* STATS */}
                 <section>
                     <h2 style={sectionTitle}>Statistiques</h2>
                     <StatsEditor
@@ -290,7 +287,6 @@ export default function CharacterCreate() {
                     />
                 </section>
 
-                {/* TALENTS */}
                 <section>
                     <h2 style={sectionTitle}>Compétences</h2>
                     {form.talents.map((talent, index) => (
@@ -321,7 +317,6 @@ export default function CharacterCreate() {
                     ))}
                 </section>
 
-                {/* CONSTELLATIONS */}
                 <section>
                     <h2 style={sectionTitle}>Constellations</h2>
                     {form.constellations.map((c, index) => (
@@ -353,7 +348,6 @@ export default function CharacterCreate() {
                     ))}
                 </section>
 
-                {/* ASCENSION MATERIALS */}
                 <section>
                     <h2 style={sectionTitle}>Matériaux d'ascension</h2>
                     {form.ascensionMaterials.map((mat, index) => (
@@ -424,7 +418,6 @@ export default function CharacterCreate() {
                     </button>
                 </section>
 
-                {/* TALENT MATERIALS */}
                 <section>
                     <h2 style={sectionTitle}>Matériaux de talents</h2>
                     {form.talentMaterials.map((mat, index) => (
@@ -495,7 +488,6 @@ export default function CharacterCreate() {
                     </button>
                 </section>
 
-                {/* SUBMIT */}
                 <button
                     type="submit"
                     disabled={loading}

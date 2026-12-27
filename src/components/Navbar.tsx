@@ -41,7 +41,6 @@ export default function AppNavbar() {
                 justifyContent: "space-between",
             }}>
 
-                {/* Brand */}
                 <Link to="/" style={{
                     fontSize: "1.25rem",
                     fontWeight: 700,
@@ -56,7 +55,6 @@ export default function AppNavbar() {
                 </Link>
 
 
-                {/* Desktop links */}
                 {!isMobile && (
                     <div style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
                         {links.map((item) => (
@@ -94,7 +92,7 @@ export default function AppNavbar() {
                     </div>
                 )}
 
-                {/* Mobile burger */}
+
                 {isMobile && (
                     <button
                         onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -133,7 +131,6 @@ export default function AppNavbar() {
                 )}
             </div>
 
-            {/* Mobile menu dropdown */}
             {isMobile && isMenuOpen && (
                 <div style={{
                     background: "#0f172a",

@@ -22,7 +22,6 @@ export default function Slider({
     const sliderRef = useRef<HTMLDivElement>(null);
     const [index, setIndex] = useState(0);
 
-    // AUTO PLAY
     useEffect(() => {
         if (!autoPlay || items.length <= 1) return;
 
@@ -33,7 +32,6 @@ export default function Slider({
         return () => clearInterval(timer);
     }, [items.length, autoPlay, interval]);
 
-    // SCROLL
     useEffect(() => {
         const slider = sliderRef.current;
         if (!slider) return;
@@ -61,7 +59,6 @@ export default function Slider({
                 overflow: "hidden",
             }}
         >
-            {/* SLIDER */}
             <div
                 ref={sliderRef}
                 style={{
@@ -90,7 +87,6 @@ export default function Slider({
                             transition: "all 0.4s ease",
                         }}
                     >
-                        {/* OVERLAY */}
                         <div
                             style={{
                                 position: "absolute",
@@ -130,7 +126,6 @@ export default function Slider({
                 ))}
             </div>
 
-            {/* DOTS */}
             <div
                 style={{
                     position: "absolute",
@@ -161,7 +156,6 @@ export default function Slider({
                 ))}
             </div>
 
-            {/* LEFT ARROW */}
             <button
                 onClick={() =>
                     setIndex(
@@ -173,7 +167,6 @@ export default function Slider({
                 ‹
             </button>
 
-            {/* RIGHT ARROW */}
             <button
                 onClick={() =>
                     setIndex((prev) => (prev + 1) % items.length)

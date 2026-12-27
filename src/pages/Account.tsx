@@ -64,7 +64,6 @@ export default function Account() {
         <div className="account-page">
             <div className="account-inner">
 
-                {/* HEADER */}
                 <header className="account-header">
                     <div className="account-emblem">
                         <svg viewBox="0 0 100 100" fill="none">
@@ -95,7 +94,6 @@ export default function Account() {
                     </div>
                 </header>
 
-                {/* SI NON CONNECTÉ */}
                 {!token && (
                     <div className="guest-section">
                         <div className="guest-ornament">
@@ -120,11 +118,9 @@ export default function Account() {
                     </div>
                 )}
 
-                {/* SI CONNECTÉ */}
                 {token && (
                     <div>
 
-                        {/* INFOS COMPTE */}
                         <div className="account-card">
                             <div className="card-corner-tl" />
 
@@ -147,7 +143,6 @@ export default function Account() {
                             </p>
                         </div>
 
-                        {/* SECTION ADMIN */}
                         {role === "admin" && (
                             <div className="account-card">
                                 <div className="card-corner-tl" />

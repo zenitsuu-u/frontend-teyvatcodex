@@ -30,8 +30,8 @@ export default function Login() {
                 return;
             }
 
-            login(data.token); // stocke le token
-            navigate("/account"); // redirection
+            login(data.token);
+            navigate("/account");
         } catch (err) {
             setError("Erreur serveur");
         }

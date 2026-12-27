@@ -43,8 +43,6 @@ export default function Home() {
     const [bannerFilter, setBannerFilter] = useState<Filter>("temporaire");
     const [eventFilter, setEventFilter] = useState<Filter>("temporaire");
 
-    /* ------------------ DATA ------------------ */
-
     const banners = [
         {
             id: 1,
@@ -133,11 +131,8 @@ export default function Home() {
         },
     ];
 
-    /* ------------------ RENDER ------------------ */
-
     return (
         <div style={containerStyle}>
-            {/* HERO */}
             <div style={{ marginBottom: "40px", textAlign: "center" }}>
                 <p style={heroSubtitle}>TEYVAT GUIDE</p>
                 <h1 style={heroTitle}>Bienvenue, Voyageur</h1>
@@ -147,7 +142,6 @@ export default function Home() {
                 </p>
             </div>
 
-            {/* BANNIÈRES */}
             <SectionHeader
                 title="Bannières actuelles"
                 filter={bannerFilter}

@@ -29,7 +29,6 @@ export default function AdminSidebar() {
                 minHeight: "100vh",
             }}
         >
-            {/* Titre */}
             <h2
                 style={{
                     fontFamily: "Cinzel, serif",
@@ -42,7 +41,6 @@ export default function AdminSidebar() {
                 Teyvat Admin
             </h2>
 
-            {/* Liens */}
             <nav
                 style={{
                     display: "flex",
